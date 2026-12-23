@@ -1,0 +1,35 @@
+fn putchar(ch: i32) -> i32;
+
+fn print_int(n: i32) {
+    if n >= 10 {
+        print_int(n / 10);
+    }
+    putchar(48 + n % 10);
+}
+
+fn sum(values: []i32) -> i32 {
+    let total = 0;
+    let i = 0;
+    while i < len(values) {
+        total = total + values[i];
+        i = i + 1;
+    }
+    return total;
+}
+
+fn main() -> i32 {
+    let numbers: [5]i32;
+    numbers[0] = 10;
+    numbers[1] = 20;
+    numbers[2] = 30;
+    numbers[3] = 40;
+    numbers[4] = 50;
+
+    print_int(len(numbers));
+    putchar(10);
+
+    print_int(sum(&numbers));
+    putchar(10);
+
+    return 0;
+}

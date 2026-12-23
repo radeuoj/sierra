@@ -1,0 +1,35 @@
+fn putchar(ch: i32) -> i32;
+
+fn print_int(n: i32) {
+    if n >= 10 {
+        print_int(n / 10);
+    }
+    putchar(48 + n % 10);
+}
+
+fn is_prime(n: i32) -> i32 {
+    if n < 2 {
+        return 0;
+    }
+    let d = 2;
+    while d * d <= n {
+        if n % d == 0 {
+            return 0;
+        }
+        d = d + 1;
+    }
+    return 1;
+}
+
+fn main() -> i32 {
+    let n = 2;
+    while n <= 50 {
+        if is_prime(n) {
+            print_int(n);
+            putchar(32);
+        }
+        n = n + 1;
+    }
+    putchar(10);
+    return 0;
+}

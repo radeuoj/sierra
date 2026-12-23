@@ -1,0 +1,35 @@
+fn putchar(ch: i32) -> i32;
+
+fn print(str: []u8) {
+    let i = 0;
+    while i < len(str) {
+        putchar(str[i]);
+        i = i + 1;
+    }
+}
+
+fn print_int(n: i32) {
+    if n >= 10 {
+        print_int(n / 10);
+    }
+    putchar(48 + n % 10);
+}
+
+fn fib(n: i32) -> i32 {
+    if n <= 1 {
+        return n;
+    }
+    return fib(n - 1) + fib(n - 2);
+}
+
+fn main() -> i32 {
+    print("fib(10) = ");
+    print_int(fib(10));
+    putchar(10);
+
+    print("fib(20) = ");
+    print_int(fib(20));
+    putchar(10);
+
+    return 0;
+}

@@ -8,6 +8,8 @@ fn print(str: []u8) {
     }
 }
 
-fn main() {
-    print("hello world\n");
+fn main() -> i32 {
+    print("hello from sierra");
+    putchar(10);
+    return 0;
 }
